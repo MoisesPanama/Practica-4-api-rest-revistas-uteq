@@ -17,7 +17,9 @@ class IssuesActivity : AppCompatActivity() {
             finish()
             return
         }
-        configurarLista("Ediciones de la revista", adaptador) { cargar() }
+        val tituloRevista = intent.getStringExtra("titulo").orEmpty()
+            .ifBlank { "Ediciones de la revista" }
+        configurarLista(tituloRevista, adaptador, "← Regresar a Revistas") { cargar() }
         cargar()
     }
 

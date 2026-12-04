@@ -1,5 +1,6 @@
 package com.uteq.apprevistauteq
 
+import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,10 +11,20 @@ import androidx.recyclerview.widget.RecyclerView
 fun AppCompatActivity.configurarLista(
     titulo: String,
     adaptador: RecyclerView.Adapter<*>,
+    textoRegresar: String? = null,
     recargar: () -> Unit
 ) {
     setContentView(R.layout.activity_lista)
     findViewById<TextView>(R.id.encabezado).text = titulo
+    findViewById<TextView>(R.id.btnRegresar).apply {
+        if (textoRegresar != null) {
+            visibility = View.VISIBLE
+            text = textoRegresar
+            setOnClickListener { finish() }
+        } else {
+            visibility = View.GONE
+        }
+    }
     findViewById<TextView>(R.id.estado).setOnClickListener { recargar() }
     findViewById<RecyclerView>(R.id.lista).apply {
         layoutManager = LinearLayoutManager(this@configurarLista)

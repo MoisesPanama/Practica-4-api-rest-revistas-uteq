@@ -17,7 +17,9 @@ class PubsActivity : AppCompatActivity() {
             finish()
             return
         }
-        configurarLista("Artículos científicos", adaptador) { cargar() }
+        val tituloEdicion = intent.getStringExtra("titulo").orEmpty()
+            .ifBlank { "Artículos científicos" }
+        configurarLista(tituloEdicion, adaptador, "← Regresar a Ediciones") { cargar() }
         cargar()
     }
 
